@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "Phonebook API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET — все контакты",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/contacts"
+      }
+    },
+    {
+      "name": "GET — один контакт по id",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/contacts/1"
+      }
+    },
+    {
+      "name": "POST — добавить контакт",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ольга Иванова\",\n  \"phone\": \"+7 999 777-88-99\",\n  \"email\": \"olga@example.com\",\n  \"favorite\": false\n}"
+        },
+        "url": "http://localhost:3000/contacts"
+      }
+    },
+    {
+      "name": "PATCH — добавить в избранное",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"favorite\": true\n}"
+        },
+        "url": "http://localhost:3000/contacts/2"
+      }
+    },
+    {
+      "name": "PUT — заменить контакт целиком",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Иван Петров\",\n  \"phone\": \"+7 999 222-33-44\",\n  \"email\": \"ivan.new@example.com\",\n  \"favorite\": true\n}"
+        },
+        "url": "http://localhost:3000/contacts/2"
+      }
+    },
+    {
+      "name": "DELETE — удалить контакт",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/contacts/5"
+      }
+    }
+  ]
+}
